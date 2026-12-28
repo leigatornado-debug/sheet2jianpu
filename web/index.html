@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五线谱转简谱 · 本地工作台</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">♪</div>
+      <div>
+        <h1>五线谱 → 简谱</h1>
+        <p>本地离线工作台 · 识谱 · 校正 · 导出</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="omrBadge" class="badge badge-loading">检测识谱引擎…</span>
+      <button class="btn btn-ghost" id="btnUndo" title="撤销 Ctrl+Z">↶</button>
+      <button class="btn btn-ghost" id="btnRedo" title="重做 Ctrl+Y">↷</button>
+      <button class="btn btn-ghost" id="btnTheme" title="切换深色/浅色">🌙</button>
+      <button class="btn btn-ghost" id="btnHelp" title="使用说明">？</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 左：原图 -->
+    <section class="panel panel-image">
+      <div class="panel-head">
+        <h2>① 原图</h2>
+        <div class="panel-tools">
+          <button class="btn btn-small" id="btnZoomOut">－</button>
+          <button class="btn btn-small" id="btnZoomFit">适应</button>
+          <button class="btn btn-small" id="btnZoomIn">＋</button>
+        </div>
+      </div>
+      <div class="dropzone" id="dropzone">
+        <div class="drop-inner">
+          <div class="drop-icon">🎼</div>
+          <p><b>把五线谱图片拖到这里</b></p>
+          <p class="muted">支持 PNG / JPG / BMP / TIF / PDF</p>
+          <div class="drop-buttons">
+            <button class="btn btn-primary" id="btnPick">选择图片识别</button>
+            <button class="btn" id="btnImportXml">导入 MusicXML</button>
+            <button class="btn btn-text" id="btnDemo">载入示例</button>
+          </div>
+        </div>
+        <img id="sourceImage" alt="原始五线谱" hidden />
+        <div class="overlay" id="overlay" hidden><div class="spinner"></div><p id="overlayText">正在识别…</p></div>
+      </div>
+      <input type="file" id="fileImage" accept="image/*,.pdf" hidden />
+      <input type="file" id="fileXml" accept=".musicxml,.xml,.mxl" hidden />
+    </section>
+
+    <!-- 中：简谱预览 -->
+    <section class="panel panel-preview">
+      <div class="panel-head">
+        <h2>② 简谱预览</h2>
+        <div class="panel-tools">
+          <button class="btn btn-small" id="btnPreZoomOut">－</button>
+          <button class="btn btn-small" id="btnPreZoomFit">100%</button>
+          <button class="btn btn-small" id="btnPreZoomIn">＋</button>
+        </div>
+      </div>
+      <div class="preview-wrap" id="previewWrap">
+        <div class="empty-hint">识别或导入后，这里显示简谱</div>
+        <div id="preview" class="preview-svg"></div>
+      </div>
+      <div class="export-bar">
+        <span class="export-label">导出：</span>
+        <button class="btn" id="btnExportPng">PNG 图片</button>
+        <button class="btn" id="btnExportSvg">SVG 矢量</button>
+        <button class="btn" id="btnExportTxt">文字版</button>
+        <button class="btn" id="btnExportXml">MusicXML</button>
+      </div>
+    </section>
+
+    <!-- 右：校正 -->
+    <section class="panel panel-editor">
+      <div class="panel-head">
+        <h2>③ 逐小节校正</h2>
+        <button class="btn btn-small btn-primary" id="btnAddMeasure">＋ 小节</button>
+      </div>
+      <div class="editor-scroll" id="editor"></div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status">就绪。所有处理只在本机进行，不联网。</span>
+    <span class="muted" id="meta"></span>
+  </footer>
+
+  <!-- 帮助弹层 -->
+  <div class="modal" id="helpModal" hidden>
+    <div class="modal-card">
+      <h3>使用说明</h3>
+      <ol class="help-list">
+        <li>把五线谱图片拖进左侧（或点「选择图片识别」），程序调用 Audiveris 识谱。</li>
+        <li>自动识谱不保证 100% 正确，在右侧逐小节核对：数字、升降号、八度点、时值、附点都能改。</li>
+        <li>改完中间实时刷新，确认无误后用底部按钮导出 PNG / SVG / 文字 / MusicXML。</li>
+        <li>没有 Audiveris 时，可「导入 MusicXML」或直接在右侧手动录入。</li>
+      </ol>
+      <p class="muted">快捷键：Ctrl+Z 撤销，Ctrl+Y 重做。</p>
+      <button class="btn btn-primary" id="btnCloseHelp">知道了</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
