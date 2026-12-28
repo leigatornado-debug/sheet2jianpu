@@ -1,0 +1,18 @@
+# 运行时与依赖（克隆后需自行生成，见 README）
+venv/
+Audiveris/
+workspace/
+__pycache__/
+*.py[cod]
+
+# 导出产物
+out/
+*.png
+*.svg
+!web/**/*.png
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
