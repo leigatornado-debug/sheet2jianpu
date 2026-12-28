@@ -93,7 +93,7 @@ def parse(path: str) -> Score:
         part_el_name = part_el.find("part-name")
         if part_el_name is not None and part_el_name.text:
             part.name = part_el_name.text.strip()
-        cursor = 0.0  # 全曲绕对位置（quarter）
+        cursor = 0.0  # 全曲绝对位置（quarter）
 
         for measure_el in part_el.findall("measure"):
             pos = 0          # 小节内位置（divisions）
